@@ -44,12 +44,27 @@ const AddTodoForm = ({ onSubmit, categories }) => {
         </div>
 
         <div className="form-group">
-          <input
-            type="date"
-            {...register('dueDate')}
-            min={new Date().toISOString().split('T')[0]}
-          />
-        </div>
+  <div className="date-group">
+    <input
+      type="date"
+      {...register('dueDate')}
+      min={new Date().toISOString().split('T')[0]}
+      className="date-input"
+      onFocus={(e) => e.target.classList.add('has-value')}
+      onBlur={(e) => {
+        if (!e.target.value) e.target.classList.remove('has-value');
+      }}
+      onChange={(e) => {
+        if (e.target.value) {
+          e.target.classList.add('has-value');
+        } else {
+          e.target.classList.remove('has-value');
+        }
+      }}
+    />
+    <span className="date-placeholder">Due Date</span>
+  </div>
+</div>
 
         <button type="submit" className="add-btn">
           Add Todo
